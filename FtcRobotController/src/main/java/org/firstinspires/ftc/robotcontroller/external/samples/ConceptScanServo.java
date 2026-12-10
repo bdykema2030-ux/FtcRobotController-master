@@ -76,7 +76,7 @@ public class ConceptScanServo extends LinearOpMode {
         waitForStart();
 
 
-        // Scan servo till stop pressed.
+        // Scan servo until stop pressed.
         while(opModeIsActive()){
 
             // slew the servo, according to the rampUp (direction) variable.
