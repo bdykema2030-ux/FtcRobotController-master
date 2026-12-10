@@ -12,6 +12,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
+@SuppressWarnings("unused")
 @TeleOp(name="TeleopBlue", group="Linear OpMode")
 public class TeleopBlue extends LinearOpMode {
     //Electronic Variables
@@ -31,7 +32,7 @@ public class TeleopBlue extends LinearOpMode {
     private Servo Backboard;
 
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() {
         //References to Electronics
         ballreader = hardwareMap.get(RevColorSensorV3.class, "ballreader");
         //Servos
@@ -100,7 +101,7 @@ public class TeleopBlue extends LinearOpMode {
                                     if (turretdirection) {
                                         turret.setDirection(DcMotor.Direction.REVERSE);
                                         turretdirection = false;
-                                    } else if (!turretdirection) {
+                                    } else {
                                         turret.setDirection(DcMotorSimple.Direction.FORWARD);
                                         turretdirection = true;
                                     }
