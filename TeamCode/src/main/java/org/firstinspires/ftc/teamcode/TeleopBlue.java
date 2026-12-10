@@ -6,7 +6,6 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -97,7 +96,6 @@ public class TeleopBlue extends LinearOpMode {
                             double a = result.getTa();//Tag Area
                             autoAiming = true;
                             //Auto Aiming Code
-                            if (autoAiming) {
                                 if (turretposition > 0.4 || turretposition < -0.4) {
                                     if (turretdirection) {
                                         turret.setDirection(DcMotor.Direction.REVERSE);
@@ -114,7 +112,6 @@ public class TeleopBlue extends LinearOpMode {
                                     TurretStop(turret);
                                     autoAiming = false;
                                 }
-                            }
 //                            Auto-Velocity Code
                             velocity = 1325 - ((195 * a) - 30);
                         }
