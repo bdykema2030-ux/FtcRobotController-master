@@ -131,7 +131,9 @@ public class TeleopBlue extends LinearOpMode {
                 autoAiming = true;
             }
                 if (turretdirection) {
-                    if (gamepad2.dpad_left) {
+                    if (autoAiming) {
+                        // Robot does nothing (this stops drivers from aiming while shooting)
+                    } else if (gamepad2.dpad_left) {
                         turret.setPower(-0.4);
                     } else if (gamepad2.dpad_right) {
                         turret.setPower(0.4);
@@ -203,9 +205,6 @@ public class TeleopBlue extends LinearOpMode {
                     Shooter.setVelocity(getVelocity(velocity));
                 } else {//Turn off shooter
                     if (OnOffShooter) {
-                        Shooter.setVelocity(0);
-                        Shooter.setVelocity(-10);
-                        sleep(400);
                         Shooter.setVelocity(0);
                     }
                 }
