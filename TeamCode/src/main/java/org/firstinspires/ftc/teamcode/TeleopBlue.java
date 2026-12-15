@@ -58,7 +58,8 @@ public class TeleopBlue extends LinearOpMode {
         //Booleans
         boolean shooterOn = false;
         boolean OnOffShooter = false;
-        boolean autoAiming = false;
+        boolean lastBpressed = false;
+        boolean autoAiming = true;
         boolean turretdirection = true;
 //        true means forward
         int turretposition = turret.getCurrentPosition();
@@ -99,8 +100,8 @@ public class TeleopBlue extends LinearOpMode {
                         if (tagId != 38 && tagId != 39 && tagId != 40 && tagId != 41 && tagId != 42 && tagId != 43 && tagId != 44 && tagId != 45) {
                             double x = result.getTx();//Tag X Position
                             double a = result.getTa();//Tag Area
-                            autoAiming = true;
                             //Auto Aiming Code
+                            if (autoAiming) {
                                 if (turretposition > 0.4 || turretposition < -0.4) {
                                     if (turretdirection) {
                                         turret.setDirection(DcMotor.Direction.REVERSE);
@@ -115,8 +116,8 @@ public class TeleopBlue extends LinearOpMode {
                                     TurretRight(turret);
                                 } else {
                                     TurretStop(turret);
-                                    autoAiming = false;
                                 }
+                            }
 //                            Auto-Velocity Code
                             velocity = 1325 - ((195 * a) - 30);
                         }
@@ -126,12 +127,13 @@ public class TeleopBlue extends LinearOpMode {
             else if (autoAiming) {
                 //Stops if there is no April Tag
                 TurretStop(turret);
-                autoAiming = false;
             }
 
             if (autoAiming && gamepad2.b) {
                 autoAiming = false;
-            } else if (!autoAiming && gamepad2.b) {
+            }
+            lastBpressed = gamepad2.b;
+            else if (!autoAiming && gamepad2.b) {
                 autoAiming = true;
             }
                 if (turretdirection) {
@@ -139,10 +141,12 @@ public class TeleopBlue extends LinearOpMode {
                     if (autoAiming) {
                         if (gamepad2.dpad_left) {
                             if (dpadHeld.seconds() > 1) {
+                                autoAiming = false;
                                 turret.setPower(-0.4);
                             }
                         } else if (gamepad2.dpad_right) {
                             if (dpadHeld.seconds() > 1) {
+                                autoAiming = false;
                                 turret.setPower(0.4);
                             }
                         } else {
@@ -157,7 +161,21 @@ public class TeleopBlue extends LinearOpMode {
                     }
                 }
                 if (!turretdirection) {
-                    if (gamepad2.dpad_left) {
+                    if (autoAiming) {
+                        if (gamepad2.dpad_left) {
+                            if (dpadHeld.seconds() > 1) {
+                                autoAiming = false;
+                                turret.setPower(0.4);
+                            }
+                        } else if (gamepad2.dpad_right) {
+                            if (dpadHeld.seconds() > 1) {
+                                autoAiming = false;
+                                turret.setPower(-0.4);
+                            }
+                        } else {
+                            dpadHeld.reset();
+                        }
+                    } else if (gamepad2.dpad_left) {
                         turret.setPower(0.4);
                     } else if (gamepad2.dpad_right) {
                         turret.setPower(-0.4);
