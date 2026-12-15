@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 @SuppressWarnings("unused")
 @TeleOp(name="TeleopBlue", group="Linear OpMode")
@@ -30,6 +31,9 @@ public class TeleopBlue extends LinearOpMode {
     private RevColorSensorV3 ballreader;
 
     private Servo Backboard;
+
+
+    private ElapsedTime dpadHeld = new ElapsedTime();
 
     @Override
     public void runOpMode() {
@@ -131,8 +135,19 @@ public class TeleopBlue extends LinearOpMode {
                 autoAiming = true;
             }
                 if (turretdirection) {
+                    // Sets how long it takes to manually override auto-aiming with the turret and limelight
                     if (autoAiming) {
-                        // Robot does nothing (this stops drivers from aiming while shooting)
+                        if (gamepad2.dpad_left) {
+                            if (dpadHeld.seconds() > 1) {
+                                turret.setPower(-0.4);
+                            }
+                        } else if (gamepad2.dpad_right) {
+                            if (dpadHeld.seconds() > 1) {
+                                turret.setPower(0.4);
+                            }
+                        } else {
+                            dpadHeld.reset();
+                        }
                     } else if (gamepad2.dpad_left) {
                         turret.setPower(-0.4);
                     } else if (gamepad2.dpad_right) {
